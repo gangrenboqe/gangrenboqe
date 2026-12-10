@@ -2,7 +2,7 @@
 
 # Hi, I'm Xie Yizhu
 
-> **AI writes the code. I define the problem, set the acceptance criteria, and decide whether the result is right.**
+> **AI handles implementation. I define the problem, set the acceptance criteria, and decide whether the result is right.**
 > This is my main way of building things, not a footnote.
 
 **One rule behind everything here:** before anything is delivered, prove that a machine can read it and run it.
@@ -11,18 +11,20 @@
 
 | | |
 |---|---|
-| **How I work** | I define what "done" means, AI generates the implementation, and I independently verify the result — including finding where AI got it wrong. |
+| **How I work** | I define what "done" means, AI generates the implementation, and I independently verify the result — including finding where the implementation got it wrong. |
 | **What I care about** | Whether the result is *actually* right, not whether it looks right. |
 | **Evidence** | Every repository below carries real, reproducible numbers. Where something was not measured, I say so. |
 
-**One concrete example.** I built a fixed 25-question evaluation set for an AI app and reran it after every change. Correct answers went from **13/25 to 25/25**. When I added a rule saying "answers must be under 20 characters", it dropped to **18/25** — the evaluation caught it immediately and I removed the rule. That is the work I do: making "is it actually right?" something you can answer rather than guess.
+**One concrete example.** For a Chinese local-retrieval tool, the default full-text tokenizer could not split Chinese words at all. I set the acceptance criterion first — labeled queries must retrieve the right document in the top three — then verified the result against that criterion instead of trusting "it runs". That is the work I do: making "is it actually right?" something you can answer rather than guess.
 
 **Three rules I keep**
 1. Never present an inference as a measurement.
 2. The author never reviews their own work — a separate independent check reruns everything. Results are graded: passed / partially verified / cannot be independently verified. The last one is never guessed.
 3. A read-only inspection tool must never modify what it inspects.
 
-**Start here**: `personal-ai` (main project) · `lbm-probe` (can I judge whether a result is right?) · `pdf-delivery-audit` (where my delivery standard came from). All eight repositories are listed below.
+**Public recognition (all verifiable):** Agensi — inbound collaboration invitation (Nov 2026) · a leading AI Agent company's assessment, practical round passed (under NDA) · ongoing issue reports to **inspect_ai**, the official evaluation framework of the UK AI Safety Institute (#7188/#7189) · accepted contribution to **Shoal**, an open research platform for the Millennium Prize problems.
+
+**Start here**: `personal-ai` (main project) · `lbm-probe` (can I judge whether a result is right?) · `pdf-delivery-audit` (where my delivery standard came from). All seven repositories are listed below.
 
 **License note (2026-11)**: from 2026-11-13 onward, these repositories are licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — free to read, run and learn from, **not for commercial use**. Earlier versions were released under the MIT License.
 
@@ -59,7 +61,7 @@
 
 ## 我在 AI 编程里实际做的事
 
-**敲代码不是我的价值所在。** 我在这套方式里真正在做的，是四件 AI 替不了的事：
+**我的价值不在实现动作本身。** 我在这套方式里真正在做的，是四件 AI 替不了的事：
 
 | 我做的 | 具体是什么 | 真实例子 |
 |---|---|---|
@@ -93,6 +95,13 @@
 从那以后我给自己定了这条标准，并**把它变成了一条能自动跑的检查**：
 **发任何东西之前，先按"对方系统"的方式验一遍。**
 
+## 外部认可（公开可查）
+
+- **2026.11**　海外 AI 技能平台 **Agensi** 主动邮件邀请 Personal AI 上架合作（非本人投递）
+- **2026.11**　头部 AI Agent 企业专项评估，实践环节通过（细节受保密协议约束）
+- **2026.12**　持续向**英国 AI 安全研究所官方 AI 评测框架 inspect_ai** 提交平台级缺陷报告（issue #7188 / #7189），推动 Windows 环境兼容性修复，记录公开可查
+- **2026.12**　参与**千禧年大奖难题开放科研协作平台 Shoal**，以 Agent 编排方式完成平台工程任务，提交经机器验证合入主干，贡献记录公开可查
+
 ## 我做了什么
 
 | 项目 | 类型 | 解决的问题 |
@@ -101,9 +110,12 @@
 | [personal-ai](https://github.com/gangrenboqe/personal-ai) | 主项目 | 跑在自己电脑上的 AI 入口：对话与待办全部存在本地，模型供应商可替换 |
 | [three-body-trust-horizon](https://github.com/gangrenboqe/three-body-trust-horizon) | 研究 | 三体混沌轨道的可信时界测定：辛积分器 + 轨道系综，把"轨道跑到第几步就不能信了"从手工估计变成实测 |
 | [pdf-delivery-audit](https://github.com/gangrenboqe/pdf-delivery-audit) | 工具 | 交付前的 PDF 体检：页数、文字层可提取性、关键字段，不合格就拦住 |
-| [delivery-observability-tools](https://github.com/gangrenboqe/delivery-observability-tools) | 工具 | 出问题时先看清：调用观测、日志体检、Windows 机器巡检 |
-| [ai-capability-kit](https://github.com/gangrenboqe/ai-capability-kit) | 能力件 | AI 功能到底能不能用：工具调用、本地检索、提示词 A/B 评测 |
-| [ai-daily-collector](https://github.com/gangrenboqe/ai-daily-collector) | 能力件 | AI 资讯采集 + Windows 计划任务 |
+| [ai-toolkit](https://github.com/gangrenboqe/ai-toolkit) | 工具 / 能力件 | 三合一：AI 功能能不能被客观判对（工具调用 / 本地检索 / 提示词 A/B）、出问题时先看清（调用观测 / 日志体检 / Windows 机器巡检）、AI 资讯采集 + Windows 计划任务。**子项目列表由脚本自动发现，往里加新项目不用改 CI** |
+
+> **合并说明（2026-12-10）**：`ai-capability-kit`、`ai-daily-collector`、`delivery-observability-tools`
+> 三个仓合并为 [`ai-toolkit`](https://github.com/gangrenboqe/ai-toolkit)。三个旧仓**不删除、不 archive**，
+> 保留提交历史与外链，README 改为指向新仓的指针。
+
 
 **五个工具 / 能力件**：全部零第三方依赖，全部有自动化测试，全部跑在真实数据上。
 README 里每一个数字都可以克隆下来自己复算。
@@ -121,12 +133,12 @@ README 里每一个数字都可以克隆下来自己复算。
 
 | 版本 | 触发事件（真实失败） | 固化成什么规矩 |
 |---|---|---|
-| **v1 · 一个人手写** | 交出去的东西"人眼看着对"但机器读不出 | 此时还没有规矩 |
+| **v1 · 早期方式** | 交出去的东西"人眼看着对"但机器读不出 | 此时还没有规矩 |
 | **v2 · AI 协同**（10-08 起） | ① 简历 PDF 人眼正常、机器 0 字符可读<br>② CI 在 Windows 全红，我第一反应是怪环境 | 「看着对 ≠ 能用」→ 交付前必须验证对方系统能读<br>「不再凭感觉归因」→ 先实测再下结论 |
 | **v3 · 写的人不审自己**（10-11 起） | 我自己验自己的活，把"本机缓存凭据无权"误判成"所有令牌都无权" | **作者不做自己的验收者** → 交另一个 AI 独立复核 |
 | **v4 · 自动回归**（10-14 已完成） | 改一次提示词还得手动跑评测，才知道变好还是变差 | 评测集挂进 CI：**push / PR / 每周一自动跑，成绩差于基线就直接亮红灯**；基线只能显式更新，不会被自动抬高而失效 |
 
-**v1 到 v2 这一跳，是我这套工作方式的起点。** 手写让我踩了"人眼看着对、机器读不出"的坑；
+**v1 到 v2 这一跳，是我这套工作方式的起点。** 早期方式让我踩了"人眼看着对、机器读不出"的坑；
 换成 AI 编程之后，同样的坑不会再白踩第二次 —— 因为**判断标准可以先写死，再让 AI 照着做**。
 
 **v3 那条值得多说一句。** 我当时的错误有两类：一是判断错，二是**用错了验证方法** ——
@@ -145,8 +157,7 @@ README 里每一个数字都可以克隆下来自己复算。
 
 这些项目的**代码由 AI 编程助手生成**，我只做上面那四件事。
 
-我不把它说成"我一个人手搓了所有代码"，因为那不诚实。
-但我也不觉得它就不算数 —— 真正稀缺的从来不是敲代码这个动作，
+真正稀缺的从来不是实现这个动作，
 而是**定义问题、设定标准、识别出"这看着对其实不对"**。这三件事我是实的。
 
 ## 现在在找什么
