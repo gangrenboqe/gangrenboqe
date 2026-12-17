@@ -22,9 +22,9 @@
 2. The author never reviews their own work — a separate independent check reruns everything. Results are graded: passed / partially verified / cannot be independently verified. The last one is never guessed.
 3. A read-only inspection tool must never modify what it inspects.
 
-**Public recognition (all verifiable):** Agensi — inbound collaboration invitation (Nov 2026) · a leading AI Agent company's assessment, practical round passed (under NDA) · ongoing issue reports to **inspect_ai**, the official evaluation framework of the UK AI Safety Institute (#7188/#7189) · accepted contribution to **Shoal**, an open research platform for the Millennium Prize problems.
+**Public recognition (all verifiable):** Agensi — inbound collaboration invitation (Nov 2026) · a leading AI Agent company's assessment, practical round passed (under NDA) · 2 issue reports and a fix PR to **inspect_ai**, the official evaluation framework of the UK AI Safety Institute (#7188 / #7189 / #7313) · CMMLU (67 subjects, 11,582 questions) implemented as an Inspect task; registration submitted to the official Inspect Evals directory (#3009) · accepted contribution to **Shoal**, an open research platform for the Millennium Prize problems · MCP server listed in the official MCP Registry · 16 fix PRs submitted to official repos of OpenAI, Anthropic, Google, Apple, Intel, IBM, Hugging Face, DeepSeek, Alibaba Qwen and Shanghai AI Lab (Dec 2026) · fix PRs to Julia, pandas, setuptools, NetworkX, Aider, PyTorch Lightning.
 
-**Start here**: `personal-ai` (main project) · `lbm-probe` (can I judge whether a result is right?) · `pdf-delivery-audit` (where my delivery standard came from). All seven repositories are listed below.
+**Start here**: `personal-ai` (main project) · `quant-workbench` (new: 133 tests, 295 backtests on 5 A-share tickers / 501 trading days) · `cmmlu-inspect` (new: CMMLU, 67 subjects / 11,582 questions, as an Inspect task) · `lbm-probe` (can I judge whether a result is right?) · `pdf-delivery-audit` (where my delivery standard came from). Main repositories are listed below.
 
 **License note (2026-11)**: from 2026-11-13 onward, these repositories are licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — free to read, run and learn from, **not for commercial use**. Earlier versions were released under the MIT License.
 
@@ -41,7 +41,7 @@
 
 这是我做所有事情的一条标准。它不是口号 —— 下面每个项目都在证明它。
 
-最后更新：2026-10-28
+最后更新：2026-12-17
 
 **许可证说明（2026-11）**：自 2026-11-13 起的版本改用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) —— 可读、可跑、可学，**不得用于商业目的**；此前发布的版本为 MIT。
 
@@ -49,15 +49,13 @@
 
 时间紧，按这个顺序看：
 
-1. **`lbm-probe`**（最新）— 一个 CFD（计算流体力学，Computational Fluid Dynamics）数值实验：
-   在普通 CPU 上复现圆柱绕流，与权威基准逐项对照，**Cd 与 St 最好档误差 0.06% / 0.02%**。
-   其中一处 7.6% 的恒定偏差**是测法错了，不是算错了** —— 我用实测把它查了回来，过程写进 README。
-   **它证明的是：结果对不对，我能判。**
-2. **`personal-ai`** — 主项目。跑在自己电脑上的 AI 入口：对话与待办全部存在本地，
-   模型供应商可替换，32/32 测试全过。
-3. **`pdf-delivery-audit`** — 最小但最直接。我所有交付标准的起点（就是上面那条标准的来历）。
+1. **`quant-workbench`**（2026.12 新增）— 本地量化研究工作台：行情质量校验、三策略回测引擎、11 项绩效指标、防未来数据泄漏；133 项自动化测试接入 Windows / Linux 双平台 CI；在 5 个 A 股标的、501 个交易日上完成 295 次真实行情回测。
+2. **`cmmlu-inspect`**（2026.12 新增）— 把中文多任务基准 CMMLU（67 学科 11582 题）实现为 Inspect 评测任务，已向官方评测目录提交收录申请（#3009），附 5 份运行日志。
+3. **`personal-ai`** — 主项目。跑在自己电脑上的 AI 入口：对话与待办全部存在本地，模型供应商可替换。
+4. **`lbm-probe`** — CFD 数值实验：在普通 CPU 上复现圆柱绕流，与权威基准逐项对照，Cd 与 St 最好档误差 0.06% / 0.02%（已封存，结果可查证）。
+5. **`pdf-delivery-audit`** — 最小但最直接。我所有交付标准的起点（就是上面那条标准的来历）。
 
-其余四个按需看：一个是同类型的研究项目（`three-body-trust-horizon`），三个是工具 / 能力件。
+其余按需看：`three-body-trust-horizon`（三体可信时界）、`math-kit`、`quant-metrics`、`ai-toolkit` 等。
 
 ## 我在 AI 编程里实际做的事
 
@@ -97,15 +95,38 @@
 
 ## 外部认可（公开可查）
 
+### 技术外部认证
+
 - **2026.11**　海外 AI 技能平台 **Agensi** 主动邮件邀请 Personal AI 上架合作（非本人投递）
 - **2026.11**　头部 AI Agent 企业专项评估，实践环节通过（细节受保密协议约束）
-- **2026.12**　持续向**英国 AI 安全研究所官方 AI 评测框架 inspect_ai** 提交平台级缺陷报告（issue #7188 / #7189），推动 Windows 环境兼容性修复，记录公开可查
-- **2026.12**　参与**千禧年大奖难题开放科研协作平台 Shoal**，以 Agent 编排方式完成平台工程任务，提交经机器验证合入主干，贡献记录公开可查
+- **2026.12**　向**英国 AI 安全研究所官方评测框架 inspect_ai** 提交 2 个平台级缺陷报告（#7188 / #7189）与 1 个缺陷修复 PR（#7313）；维护者复现该缺陷、验证改动有效，评审记录可查
+- **2026.12**　向 **Inspect Evals 官方评测目录** 提交中文多任务基准 CMMLU（67 学科 11582 题）任务的收录申请（#3009），附任务源码、申请记录与 5 份运行日志
+- **2026.12**　参与**千禧年大奖难题官方协作平台 Shoal**，1 条提交经平台机器验证合入主干，贡献记录可查
+- **2026.12**　自建 MCP 服务器被 **MCP 官方注册表** 收录；配套 Python 工具包发布 v0.1.0 Release
+- **2026.12**　向 **Julia**（#65699，3 项 CI 通过）、**pandas**（#73088，含回归测试）、**setuptools**（#5408）、**NetworkX**（#9119，30 项 CI 通过）、**Aider**（#6116，CLA 已签）、**PyTorch Lightning**（#22352，机器人评审 APPROVED）提交修复 PR
+
+### 全球主流 AI 科技大厂官方开源项目参与（10 家机构 · 16 项 PR 已提交）
+
+- **Anthropic**（Claude 官方 Agent SDK）#1665 / #1666：子进程 PID 与进程句柄公开接口 · 会话记录缺末尾换行导致粘连的修复
+- **OpenAI**（ChatGPT 官方 Cookbook）#3474 / #3475：4 个向量数据库教程 Notebook 迁至 1.x 客户端（改 21 个代码单元）· 修复失效链接
+- **谷歌**（Gemini 官方命令行工具）#30879 / #30881：截断判断误判 · 补丁统计漏计 ++/-- 行修复
+- **苹果**（SwiftNIO 官方网络库）#3829：出站 HTTP 校验安全加固（空方法名 / 空 URI / 空 Header 名 / 非法状态码范围）+ 边界测试
+- **英特尔**（ScalableVectorSearch 官方向量检索库）#533 / #534：float16 向量读取支持 + 往返测试 · 工作线程异常回传
+- **Hugging Face**（官方评测库 lighteval）#1600：仅桶名 S3 路径导致评测结果日志崩溃的修复 + 测试
+- **DeepSeek**（官方 DeepGEMM 高性能算子库）#574：einsum 输出张量形状校验，阻止形状不符时静默越界写入
+- **上海人工智能实验室**（官方 LMDeploy / XTuner）#5345 / #5347 / #2485：停止词合并 · 标量 stop 规范化 · PassK 优势估计器数值错误修复
+- **阿里通义**（官方编程助手 qwen-code）#21033：用户白名单文件不可读时拒绝覆盖 + 原子写入（安全加固）
+- **IBM**（官方开源 MCP 网关 ContextForge）#7957：资源列表查询延迟加载正文列
+
+> 以上外部记录均为已提交 / 已申请状态，是否合入以各自链接为准；未写 merged 的均未合入。
 
 ## 我做了什么
 
 | 项目 | 类型 | 解决的问题 |
 |---|---|---|
+| [quant-workbench](https://github.com/gangrenboqe/quant-workbench) | 量化研究 | 行情质量校验 · 三策略回测引擎 · 11 项绩效指标 · 防未来数据泄漏；133 项自动化测试在 Windows / Linux 双平台 CI 运行；5 个 A 股标的、501 个交易日、295 次真实行情回测 |
+| [cmmlu-inspect](https://github.com/gangrenboqe/cmmlu-inspect) | 评测 | 将中文多任务基准 CMMLU（67 学科 11582 题）实现为 Inspect 评测任务，向 Inspect Evals 官方评测目录提交收录申请（#3009），附 5 份运行日志 |
+| [math-kit](https://github.com/gangrenboqe/math-kit) | 工具 | 零第三方依赖的数学工具箱：Kahan 求和、稳定 softmax、Welford 方差、高斯消元、Simpson 积分；21 条 pytest，GitHub Actions 3.11/3.12/3.13 |
 | [lbm-probe](https://github.com/gangrenboqe/lbm-probe) | 研究 | 圆柱绕流数值实验：Cd / St / Cl 对照权威基准（Schäfer–Turek 1996），最好档 Cd 均值误差 0.06%、St 误差 0.02%；唯一未解决的 Cl 偏差与完整排查过程同样写进 README |
 | [personal-ai](https://github.com/gangrenboqe/personal-ai) | 主项目 | 跑在自己电脑上的 AI 入口：对话与待办全部存在本地，模型供应商可替换 |
 | [three-body-trust-horizon](https://github.com/gangrenboqe/three-body-trust-horizon) | 研究 | 三体混沌轨道的可信时界测定：辛积分器 + 轨道系综，把"轨道跑到第几步就不能信了"从手工估计变成实测 |
@@ -117,7 +138,7 @@
 > 保留提交历史与外链，README 改为指向新仓的指针。
 
 
-**五个工具 / 能力件**：全部零第三方依赖，全部有自动化测试，全部跑在真实数据上。
+**工具 / 能力件**：全部零第三方依赖，全部有自动化测试，全部跑在真实数据上。
 README 里每一个数字都可以克隆下来自己复算。
 
 **两个研究项目**（lbm-probe / three-body-trust-horizon）：跑真实数值实验、对照权威基准；
