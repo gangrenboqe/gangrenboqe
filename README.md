@@ -105,7 +105,7 @@
 - **2026.12**　自建 MCP 服务器被 **MCP 官方注册表** 收录；配套 Python 工具包发布 v0.1.0 Release
 - **2026.12**　向 **Julia**（#65699，3 项 CI 通过）、**pandas**（#73088，含回归测试）、**setuptools**（#5408）、**NetworkX**（#9119，30 项 CI 通过）、**Aider**（#6116，CLA 已签）、**PyTorch Lightning**（#22352，机器人评审 APPROVED）提交修复 PR
 
-### 全球主流 AI 科技大厂官方开源项目参与（14 家机构 · 22 项 PR 已提交）
+### 全球主流 AI 科技大厂官方开源项目参与（14 家大厂 · 22 项 PR 已提交）
 
 - **Anthropic**（Claude 官方 Agent SDK）#1665 / #1666：子进程 PID 与进程句柄公开接口 · 会话记录缺末尾换行导致粘连的修复
 - **OpenAI**（ChatGPT 官方 Cookbook）#3474 / #3475：4 个向量数据库教程 Notebook 迁至 1.x 客户端（改 21 个代码单元）· 修复失效链接
