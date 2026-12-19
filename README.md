@@ -22,7 +22,7 @@
 2. The author never reviews their own work — a separate independent check reruns everything. Results are graded: passed / partially verified / cannot be independently verified. The last one is never guessed.
 3. A read-only inspection tool must never modify what it inspects.
 
-**Public recognition (all verifiable):** Agensi — inbound collaboration invitation (Nov 2026) · a leading AI Agent company's assessment, practical round passed (under NDA) · 2 issue reports and a fix PR to **inspect_ai**, the official evaluation framework of the UK AI Safety Institute (#7188 / #7189 / #7313) · CMMLU (67 subjects, 11,582 questions) implemented as an Inspect task; registration submitted to the official Inspect Evals directory (#3009) · accepted contribution to **Shoal**, an open research platform for the Millennium Prize problems · MCP server listed in the official MCP Registry · 16 fix PRs submitted to official repos of OpenAI, Anthropic, Google, Apple, Intel, IBM, Hugging Face, DeepSeek, Alibaba Qwen and Shanghai AI Lab (Dec 2026) · fix PRs to Julia, pandas, setuptools, NetworkX, Aider, PyTorch Lightning.
+**Public recognition (all verifiable):** Agensi — inbound collaboration invitation (Nov 2026) · a leading AI Agent company's assessment, practical round passed (under NDA) · 2 issue reports and a fix PR to **inspect_ai**, the official evaluation framework of the UK AI Safety Institute (#7188 / #7189 / #7313) · CMMLU (67 subjects, 11,582 questions) implemented as an Inspect task; registration submitted to the official Inspect Evals directory (#3009) · accepted contribution to **Shoal**, an open research platform for the Millennium Prize problems · MCP server listed in the official MCP Registry · 22 fix PRs submitted to official repos of 14 organisations — OpenAI, Anthropic, Google, Apple, Intel, IBM, Hugging Face, DeepSeek, Alibaba Qwen, Shanghai AI Lab, AWS, ByteDance, Moonshot AI, NVIDIA — plus PyPA setuptools (Dec 2026; 38 PRs in total, 29 open) · fix PRs to Julia, pandas, setuptools, NetworkX, Aider, PyTorch Lightning.
 
 **Start here**: `personal-ai` (main project) · `quant-workbench` (new: 133 tests, 295 backtests on 5 A-share tickers / 501 trading days) · `cmmlu-inspect` (new: CMMLU, 67 subjects / 11,582 questions, as an Inspect task) · `lbm-probe` (can I judge whether a result is right?) · `pdf-delivery-audit` (where my delivery standard came from). Main repositories are listed below.
 
@@ -105,11 +105,11 @@
 - **2026.12**　自建 MCP 服务器被 **MCP 官方注册表** 收录；配套 Python 工具包发布 v0.1.0 Release
 - **2026.12**　向 **Julia**（#65699，3 项 CI 通过）、**pandas**（#73088，含回归测试）、**setuptools**（#5408）、**NetworkX**（#9119，30 项 CI 通过）、**Aider**（#6116，CLA 已签）、**PyTorch Lightning**（#22352，机器人评审 APPROVED）提交修复 PR
 
-### 全球主流 AI 科技大厂官方开源项目参与（10 家机构 · 16 项 PR 已提交）
+### 全球主流 AI 科技大厂官方开源项目参与（14 家机构 · 22 项 PR 已提交）
 
 - **Anthropic**（Claude 官方 Agent SDK）#1665 / #1666：子进程 PID 与进程句柄公开接口 · 会话记录缺末尾换行导致粘连的修复
 - **OpenAI**（ChatGPT 官方 Cookbook）#3474 / #3475：4 个向量数据库教程 Notebook 迁至 1.x 客户端（改 21 个代码单元）· 修复失效链接
-- **谷歌**（Gemini 官方命令行工具）#30879 / #30881：截断判断误判 · 补丁统计漏计 ++/-- 行修复
+- **谷歌**（Gemini 官方命令行工具）#30879 / #30881 / #30882：截断判断误判 · 补丁统计漏计 ++/-- 行 · /rewind 回滚 CRLF 换行文件修复
 - **苹果**（SwiftNIO 官方网络库）#3829：出站 HTTP 校验安全加固（空方法名 / 空 URI / 空 Header 名 / 非法状态码范围）+ 边界测试
 - **英特尔**（ScalableVectorSearch 官方向量检索库）#533 / #534：float16 向量读取支持 + 往返测试 · 工作线程异常回传
 - **Hugging Face**（官方评测库 lighteval）#1600：仅桶名 S3 路径导致评测结果日志崩溃的修复 + 测试
@@ -117,8 +117,13 @@
 - **上海人工智能实验室**（官方 LMDeploy / XTuner）#5345 / #5347 / #2485：停止词合并 · 标量 stop 规范化 · PassK 优势估计器数值错误修复
 - **阿里通义**（官方编程助手 qwen-code）#21033：用户白名单文件不可读时拒绝覆盖 + 原子写入（安全加固）
 - **IBM**（官方开源 MCP 网关 ContextForge）#7957：资源列表查询延迟加载正文列
+- **AWS**（官方 jsii-compiler）#3571：修复 file: 本地依赖版本校验恒失败的问题（改用解析后的版本范围比较）
+- **字节跳动**（官方 trae-agent）#632：空或非映射的 YAML 配置改为抛 ConfigError 并补测试
+- **月之暗面**（开源 checkpoint-engine）#126：畸形 dtype / shape 元数据改为返回 422 而不是 500
+- **NVIDIA**（开源 NodeWright）#1164：NodeWright 名称长度超限时在准入校验拒绝
+- **PyPA**（官方 setuptools）#5409：移除 FUNDING.yml 中已重定向到销售演示页的 Tidelift 资助链接
 
-> 以上外部记录均为已提交 / 已申请状态，是否合入以各自链接为准；未写 merged 的均未合入。
+> 以上外部记录均为已提交 / 已申请状态，是否合入以各自链接为准；未写 merged 的均未合入。累计已提交 PR 38 条（29 条在审 / 9 条已关闭）。
 
 ## 我做了什么
 
